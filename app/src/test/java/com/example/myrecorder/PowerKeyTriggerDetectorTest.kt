@@ -17,8 +17,8 @@ class PowerKeyTriggerDetectorTest {
     @Before
     fun setUp() {
         detector = PowerKeyTriggerDetector(
-            minDeltaMs = 100L,
-            maxDeltaMs = 1200L,
+            minDeltaMs = 30L,
+            maxDeltaMs = 1500L,
             debounceMs = 1000L
         )
     }
@@ -44,8 +44,8 @@ class PowerKeyTriggerDetectorTest {
     fun slowScreenToggles_exceedingMaxDelta_doNotTrigger() {
         detector.onScreenToggle(1000L)
 
-        // Second screen toggle 2500ms later (> 1200ms)
-        val triggered = detector.onScreenToggle(3500L)
+        // Second screen toggle 3000ms later (> 1500ms)
+        val triggered = detector.onScreenToggle(4000L)
 
         assertFalse(triggered)
     }

@@ -1,8 +1,8 @@
 package com.example.myrecorder
 
 class PowerKeyTriggerDetector(
-    private val minDeltaMs: Long = 100L,
-    private val maxDeltaMs: Long = 1200L,
+    private val minDeltaMs: Long = 30L,
+    private val maxDeltaMs: Long = 1500L,
     private val debounceMs: Long = 1000L
 ) {
 

@@ -22,6 +22,8 @@ class PowerButtonTriggerService : Service() {
     companion object {
         private const val CHANNEL_ID = "power_trigger_channel"
         private const val NOTIFICATION_ID = 2001
+        private const val LAUNCH_CHANNEL_ID = "power_trigger_launch_channel"
+        private const val LAUNCH_NOTIFICATION_ID = 3001
 
         @Volatile
         var isRunning = false
@@ -121,16 +123,50 @@ class PowerButtonTriggerService : Service() {
     }
 
     private fun launchLockscreenRecorder() {
-        AppLogger.i("PowerButtonService", "Launching LockscreenRecorderActivity")
-        val intent = Intent(this, LockscreenRecorderActivity::class.java).apply {
+        AppLogger.i("PowerButtonService", "Launching LockscreenRecorderActivity via Full-Screen Intent")
+        val launchIntent = Intent(this, LockscreenRecorderActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TOP or
                     Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            LAUNCH_NOTIFICATION_ID,
+            launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                LAUNCH_CHANNEL_ID,
+                "Power Trigger Lockscreen Launch",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                setSound(null, null)
+                enableVibration(false)
+            }
+            notificationManager.createNotificationChannel(channel)
+        }
+
+        val notification = NotificationCompat.Builder(this, LAUNCH_CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .setContentTitle("Voice Task Recorder")
+            .setContentText("Recording task...")
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setCategory(NotificationCompat.CATEGORY_CALL)
+            .setFullScreenIntent(pendingIntent, true)
+            .setAutoCancel(true)
+            .build()
+
+        notificationManager.notify(LAUNCH_NOTIFICATION_ID, notification)
+
         try {
-            startActivity(intent)
+            startActivity(launchIntent)
         } catch (e: Exception) {
-            AppLogger.e("PowerButtonService", "Failed to startActivity LockscreenRecorderActivity: ${e.message}", e)
+            AppLogger.e("PowerButtonService", "Direct startActivity error: ${e.message}", e)
         }
     }
 
