@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">MyRecorder Todo</string>
+    <string name="power_trigger_name">Power Button Double-Click Trigger</string>
+    <string name="screen_off_power_recording">Power Button Hardware Trigger (Double-Press)</string>
+    <string name="power_trigger_off_desc">Tap Enable to record by double-clicking the Power Button anytime.</string>
+    <string name="power_trigger_on_desc">Active! Double-click Power Button anytime to record a task.</string>
+    <string name="power_trigger_status">Power Button Trigger Status</string>
+    <string name="enable">ENABLE</string>
+    <string name="disable">DISABLE</string>
+    <string name="enabled">ENABLED</string>
+    <string name="disabled">DISABLED</string>
+    <string name="recording">Recording</string>
+    <string name="listening_speak_now">Listening… Speak your todo task.</string>
+    <string name="listening_partial">Listening: \"%1$s\"</string>
+    <string name="stop">STOP</string>
+    <string name="empty_tasks">Empty Tasks</string>
+    <string name="no_tasks_yet">No tasks yet</string>
+    <string name="empty_state_instruction">Tap the Mic button or double-click Power Button anytime to record a task.</string>
+    <string name="add_task_manually">Add Task Manually</string>
+    <string name="record_task">Record Voice Task</string>
+    <string name="add_new_task">Add New Task</string>
+    <string name="enter_task_description">Enter task description...</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="app_diagnostic_logs">App Diagnostic Logs</string>
+    <string name="copy_logs">Copy Logs</string>
+    <string name="clear_logs">Clear</string>
+    <string name="close_logs">Close</string>
+    <string name="no_logs_recorded">No logs recorded yet.</string>
+    <string name="view_logs">View Diagnostic Logs</string>
+</resources>
